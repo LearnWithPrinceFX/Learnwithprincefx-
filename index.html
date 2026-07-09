@@ -116,7 +116,47 @@ body {
     <button class="btn buy">Buy Premium Course 💰</button>
   </a>
 </div>
+  .logo img{
+  width:80px;
+  border-radius:10px;
+  animation: glow 2s infinite alternate;
+}
 
+@keyframes glow {
+  from {
+    filter: drop-shadow(0 0 5px #00f0ff);
+  }
+  to {
+    filter: drop-shadow(0 0 20px #8a2be2);
+  }
+}
+.btn{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.hero h1{
+  font-size: 40px;
+  color: #00ffcc;
+  animation: zoom 2s ease-in-out;
+}
+
+@keyframes zoom{
+  from{
+    transform: scale(0.8);
+    opacity:0;
+  }
+  to{
+    transform: scale(1);
+    opacity:1;
+  }
+}
+.btn:hover{
+  transform: scale(1.1);
+  box-shadow:0 0 15px #00f0ff;
+}
 <!-- Courses -->
 <div class="section">
   <h2>🔥 Premium Courses</h2>
@@ -133,5 +173,20 @@ body {
   © 2026 LearnWithPrinceFX
 </div>
 
-</body>
+</body><section id="join">
+  <h2>Join Premium Signals</h2>
+
+  <a href="https://t.me/yourusername" class="btn">Join Telegram</a>
+
+  <p>Pay via UPI: prince@upi</p>
+</section>
 </html>
+<div class="hero">
+  <div class="overlay"></div>
+  <img src="logo.png" class="logo-img">
+
+  <h1>LearnWithPrinceFX</h1>
+  <p>Learn • Trade • Earn</p>
+
+  <a href="#join" class="btn">Join Now</a>
+</div>
