@@ -8,8 +8,8 @@
 <style>
 body{
   margin:0;
-  font-family: Arial;
-  background:black;
+  font-family:Arial;
+  background:#0a0a0a;
   color:white;
 }
 
@@ -21,16 +21,11 @@ body{
   background:rgba(0,0,0,0.9);
   position:fixed;
   width:100%;
+  z-index:100;
 }
 
 .logo img{
   width:70px;
-  animation: glow 2s infinite alternate;
-}
-
-@keyframes glow{
-  from{filter:drop-shadow(0 0 5px #00f0ff);}
-  to{filter:drop-shadow(0 0 20px #8a2be2);}
 }
 
 /* HERO */
@@ -41,10 +36,11 @@ body{
   justify-content:center;
   align-items:center;
   background:url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3') center/cover;
+  text-align:center;
 }
 
 .hero h1{
-  font-size:45px;
+  font-size:50px;
   color:#00ffcc;
 }
 
@@ -59,8 +55,11 @@ body{
   cursor:pointer;
 }
 
-.btn:hover{
-  transform:scale(1.1);
+/* VIP PANEL */
+.vip{
+  display:none;
+  padding:40px;
+  text-align:center;
 }
 
 /* CARDS */
@@ -68,21 +67,23 @@ body{
   display:flex;
   gap:15px;
   padding:20px;
+  justify-content:center;
 }
 
 .card{
-  width:200px;
-  height:120px;
+  width:220px;
+  height:140px;
   background:#111;
   display:flex;
   align-items:center;
   justify-content:center;
+  border-radius:10px;
 }
 
-/* LOGIN */
-.login-box{
+/* LOGIN BOX */
+.login{
   text-align:center;
-  margin:50px;
+  padding:40px;
 }
 
 input{
@@ -105,58 +106,68 @@ input{
 <!-- HERO -->
 <div class="hero">
   <h1>LearnWithPrinceFX</h1>
-  <p>Learn • Trade • Earn</p>
+  <p>India’s Premium Forex Learning Platform</p>
 
-  <button class="btn" onclick="login()">VIP Login</button>
+  <button class="btn" onclick="showLogin()">VIP Login</button>
 </div>
 
-<!-- SOCIAL LINKS -->
+<!-- SOCIAL -->
 <div style="text-align:center">
   <a href="https://t.me/yourusername"><button class="btn">Telegram</button></a>
   <a href="https://youtube.com"><button class="btn">YouTube</button></a>
   <a href="https://instagram.com"><button class="btn">Instagram</button></a>
 </div>
 
-<!-- TRADING PHOTOS -->
+<!-- TRADING SECTION -->
 <div class="cards">
-  <div class="card">📈 Chart 1</div>
-  <div class="card">💹 Signal</div>
-  <div class="card">🔥 Profit</div>
+  <div class="card">📈 Live Chart</div>
+  <div class="card">💹 Signals</div>
+  <div class="card">🔥 Profits</div>
 </div>
 
-<!-- VIP AREA -->
-<div id="vip" style="display:none; text-align:center;">
-  <h2>👑 VIP Signals</h2>
-  <p>Gold Signals Access</p>
-</div>
-
-<!-- LOGIN BOX -->
-<div class="login-box">
+<!-- LOGIN -->
+<div class="login" id="loginBox" style="display:none;">
+  <h2>VIP Login</h2>
   <input type="text" id="user" placeholder="Username"><br>
   <input type="password" id="pass" placeholder="Password"><br>
   <button class="btn" onclick="login()">Login</button>
 </div>
 
+<!-- VIP DASHBOARD -->
+<div class="vip" id="vipPanel">
+  <h2>👑 VIP SIGNALS DASHBOARD</h2>
+  <p>Welcome to Premium Signals 💸</p>
+
+  <h3>Today’s Signal:</h3>
+  <p>BUY EUR/USD @ 1.0820</p>
+  <p>TP: 1.0900 | SL: 1.0780</p>
+</div>
+
 <script>
 
-/* PRIME 1 SYSTEM 🔥 */
-function login(){
-  let u = document.getElementById("user").value;
-  let p = document.getElementById("pass").value;
+/* SHOW LOGIN */
+function showLogin(){
+  document.getElementById("loginBox").style.display="block";
+}
 
-  if(u=="admin" && p=="1234"){
-    document.getElementById("vip").style.display="block";
+/* LOGIN SYSTEM */
+function login(){
+  let u=document.getElementById("user").value;
+  let p=document.getElementById("pass").value;
+
+  if(u=="prince" && p=="1234"){
     localStorage.setItem("vip","true");
-    alert("VIP Access Granted 💸");
+    document.getElementById("vipPanel").style.display="block";
+    alert("Login Success 💸");
   }else{
-    alert("Wrong Login ❌");
+    alert("Wrong Details ❌");
   }
 }
 
 /* AUTO LOGIN */
-window.onload = function(){
+window.onload=function(){
   if(localStorage.getItem("vip")=="true"){
-    document.getElementById("vip").style.display="block";
+    document.getElementById("vipPanel").style.display="block";
   }
 }
 
