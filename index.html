@@ -14,105 +14,154 @@
 }
 
 body{
-  background: linear-gradient(135deg,#000000,#0f2027,#203a43,#2c5364);
+  background:#000;
   color:white;
-  text-align:center;
 }
 
 /* NAVBAR */
 .nav{
+  position:fixed;
+  width:100%;
+  top:0;
   display:flex;
   justify-content:space-between;
-  padding:15px 30px;
-  background:rgba(0,0,0,0.6);
+  padding:15px 20px;
+  background:rgba(0,0,0,0.7);
   backdrop-filter:blur(10px);
+  z-index:1000;
 }
 
-.logo img{
-  width:70px;
+.logo{
+  font-size:18px;
+  color:#00ffcc;
+  font-weight:bold;
 }
 
 .nav a{
   color:white;
   text-decoration:none;
   margin-left:15px;
+  font-size:14px;
 }
 
 /* HERO */
 .hero{
-  padding:100px 20px;
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1642790106117-e829e14a795f') no-repeat center/cover;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  position:relative;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  top:0;
+  left:0;
 }
 
 .hero h1{
-  font-size:40px;
-  background: linear-gradient(90deg,#00ffcc,#00ff99);
-  -webkit-background-clip:text;
-  color:transparent;
+  position:relative;
+  font-size:32px;
+  color:#00ffcc;
 }
 
 .hero p{
-  margin-top:10px;
+  position:relative;
   color:#ccc;
+  margin-top:10px;
+  font-size:14px;
 }
 
 /* BUTTON */
 .btn{
   margin-top:20px;
-  padding:12px 30px;
+  padding:12px 25px;
   border:none;
   border-radius:30px;
   background:linear-gradient(90deg,#00ffcc,#00ff99);
   color:black;
   font-weight:bold;
   cursor:pointer;
-  transition:0.3s;
+  position:relative;
 }
 
-.btn:hover{
-  transform:scale(1.1);
+/* SOCIAL BUTTONS */
+.social{
+  text-align:center;
+  padding:30px 10px;
+}
+
+.social a{
+  display:inline-block;
+  margin:10px;
+}
+
+.social button{
+  padding:10px 20px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(90deg,#00ffcc,#6a5cff);
+  color:white;
+  cursor:pointer;
 }
 
 /* FEATURES */
 .section{
-  padding:50px 20px;
+  padding:30px 15px;
+  text-align:center;
 }
 
 .cards{
   display:flex;
   flex-wrap:wrap;
   justify-content:center;
-  gap:20px;
+  gap:15px;
 }
 
 .card{
-  background:rgba(255,255,255,0.05);
-  padding:25px;
-  border-radius:15px;
-  width:220px;
-  backdrop-filter:blur(10px);
-  transition:0.3s;
-}
-
-.card:hover{
-  transform:translateY(-10px);
+  background:#111;
+  padding:20px;
+  border-radius:12px;
+  width:150px;
 }
 
 /* LOGIN */
+.login{
+  text-align:center;
+  padding:30px;
+}
+
 input{
-  padding:12px;
+  padding:10px;
   margin:10px;
-  width:220px;
+  width:200px;
   border:none;
   border-radius:20px;
 }
 
-/* VIP */
+/* VIP PANEL */
 #vip{
   display:none;
   background:#111;
-  padding:30px;
-  border-radius:10px;
   margin:20px;
+  padding:20px;
+  border-radius:10px;
+  text-align:center;
+}
+
+/* MOBILE FIX */
+@media(max-width:600px){
+  .hero h1{
+    font-size:24px;
+  }
 }
 
 </style>
@@ -122,25 +171,26 @@ input{
 
 <!-- NAVBAR -->
 <div class="nav">
-  <div class="logo">
-    <img src="logo.png">
-  </div>
-
+  <div class="logo">PrinceFX</div>
   <div>
     <a href="#">Home</a>
     <a href="#">VIP</a>
-    <a href="https://t.me/yourusername">Telegram</a>
   </div>
 </div>
 
 <!-- HERO -->
 <div class="hero">
   <h1>LearnWithPrinceFX</h1>
-  <p>Turn Signals Into Profit 💸 | Trusted Forex Mentorship</p>
+  <p>India’s Premium Forex Learning Platform 💸</p>
 
-  <a href="https://t.me/yourusername">
-    <button class="btn">Join Telegram 🚀</button>
-  </a>
+  <button class="btn" onclick="scrollToLogin()">VIP Login</button>
+</div>
+
+<!-- SOCIAL -->
+<div class="social">
+  <a href="https://t.me/yourusername"><button>Telegram</button></a>
+  <a href="#"><button>YouTube</button></a>
+  <a href="#"><button>Instagram</button></a>
 </div>
 
 <!-- FEATURES -->
@@ -148,15 +198,14 @@ input{
   <h2>🔥 Premium Features</h2>
 
   <div class="cards">
-    <div class="card">📊 Accurate Signals</div>
-    <div class="card">💰 Daily Profit Setup</div>
-    <div class="card">🎯 VIP Strategy</div>
-    <div class="card">📚 Beginner Friendly</div>
+    <div class="card">📊 Signals</div>
+    <div class="card">💰 Profit</div>
+    <div class="card">🎯 Strategy</div>
   </div>
 </div>
 
 <!-- LOGIN -->
-<div class="section">
+<div class="login" id="login">
   <h2>👑 VIP Access</h2>
 
   <input type="text" id="user" placeholder="Username"><br>
@@ -165,15 +214,19 @@ input{
   <button class="btn" onclick="login()">Unlock VIP</button>
 </div>
 
-<!-- VIP PANEL -->
+<!-- VIP -->
 <div id="vip">
-  <h2>💸 LIVE VIP SIGNAL</h2>
-  <p>📈 BUY GBP/USD</p>
-  <p>🎯 TP: +120 pips</p>
+  <h2>💸 VIP SIGNAL</h2>
+  <p>📈 BUY EUR/USD</p>
+  <p>🎯 TP: +100 pips</p>
   <p>🛑 SL: -40 pips</p>
 </div>
 
 <script>
+function scrollToLogin(){
+  document.getElementById("login").scrollIntoView({behavior:"smooth"});
+}
+
 function login(){
   let u=document.getElementById("user").value;
   let p=document.getElementById("pass").value;
@@ -183,7 +236,7 @@ function login(){
     localStorage.setItem("vip","true");
     alert("Welcome VIP 💸");
   }else{
-    alert("Access Denied ❌");
+    alert("Wrong Details ❌");
   }
 }
 
