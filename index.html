@@ -6,89 +6,113 @@
 <title>LearnWithPrinceFX</title>
 
 <style>
-body{
+*{
   margin:0;
-  font-family:Arial;
-  background:#0a0a0a;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg,#000000,#0f2027,#203a43,#2c5364);
   color:white;
+  text-align:center;
 }
 
 /* NAVBAR */
 .nav{
   display:flex;
   justify-content:space-between;
-  padding:15px;
-  background:rgba(0,0,0,0.9);
-  position:fixed;
-  width:100%;
-  z-index:100;
+  padding:15px 30px;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(10px);
 }
 
 .logo img{
   width:70px;
 }
 
+.nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+}
+
 /* HERO */
 .hero{
-  height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  background:url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3') center/cover;
-  text-align:center;
+  padding:100px 20px;
 }
 
 .hero h1{
-  font-size:50px;
-  color:#00ffcc;
+  font-size:40px;
+  background: linear-gradient(90deg,#00ffcc,#00ff99);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  margin-top:10px;
+  color:#ccc;
 }
 
 /* BUTTON */
 .btn{
-  padding:12px 25px;
-  margin:10px;
+  margin-top:20px;
+  padding:12px 30px;
   border:none;
   border-radius:30px;
-  background:linear-gradient(45deg,#00f0ff,#8a2be2);
-  color:white;
+  background:linear-gradient(90deg,#00ffcc,#00ff99);
+  color:black;
+  font-weight:bold;
   cursor:pointer;
+  transition:0.3s;
 }
 
-/* VIP PANEL */
-.vip{
-  display:none;
-  padding:40px;
-  text-align:center;
+.btn:hover{
+  transform:scale(1.1);
 }
 
-/* CARDS */
+/* FEATURES */
+.section{
+  padding:50px 20px;
+}
+
 .cards{
   display:flex;
-  gap:15px;
-  padding:20px;
+  flex-wrap:wrap;
   justify-content:center;
+  gap:20px;
 }
 
 .card{
+  background:rgba(255,255,255,0.05);
+  padding:25px;
+  border-radius:15px;
   width:220px;
-  height:140px;
-  background:#111;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:10px;
+  backdrop-filter:blur(10px);
+  transition:0.3s;
 }
 
-/* LOGIN BOX */
-.login{
-  text-align:center;
-  padding:40px;
+.card:hover{
+  transform:translateY(-10px);
 }
 
+/* LOGIN */
 input{
-  padding:10px;
+  padding:12px;
   margin:10px;
+  width:220px;
+  border:none;
+  border-radius:20px;
+}
+
+/* VIP */
+#vip{
+  display:none;
+  background:#111;
+  padding:30px;
+  border-radius:10px;
+  margin:20px;
 }
 
 </style>
@@ -101,76 +125,73 @@ input{
   <div class="logo">
     <img src="logo.png">
   </div>
+
+  <div>
+    <a href="#">Home</a>
+    <a href="#">VIP</a>
+    <a href="https://t.me/yourusername">Telegram</a>
+  </div>
 </div>
 
 <!-- HERO -->
 <div class="hero">
   <h1>LearnWithPrinceFX</h1>
-  <p>India’s Premium Forex Learning Platform</p>
+  <p>Turn Signals Into Profit 💸 | Trusted Forex Mentorship</p>
 
-  <button class="btn" onclick="showLogin()">VIP Login</button>
+  <a href="https://t.me/yourusername">
+    <button class="btn">Join Telegram 🚀</button>
+  </a>
 </div>
 
-<!-- SOCIAL -->
-<div style="text-align:center">
-  <a href="https://t.me/yourusername"><button class="btn">Telegram</button></a>
-  <a href="https://youtube.com"><button class="btn">YouTube</button></a>
-  <a href="https://instagram.com"><button class="btn">Instagram</button></a>
-</div>
+<!-- FEATURES -->
+<div class="section">
+  <h2>🔥 Premium Features</h2>
 
-<!-- TRADING SECTION -->
-<div class="cards">
-  <div class="card">📈 Live Chart</div>
-  <div class="card">💹 Signals</div>
-  <div class="card">🔥 Profits</div>
+  <div class="cards">
+    <div class="card">📊 Accurate Signals</div>
+    <div class="card">💰 Daily Profit Setup</div>
+    <div class="card">🎯 VIP Strategy</div>
+    <div class="card">📚 Beginner Friendly</div>
+  </div>
 </div>
 
 <!-- LOGIN -->
-<div class="login" id="loginBox" style="display:none;">
-  <h2>VIP Login</h2>
+<div class="section">
+  <h2>👑 VIP Access</h2>
+
   <input type="text" id="user" placeholder="Username"><br>
   <input type="password" id="pass" placeholder="Password"><br>
-  <button class="btn" onclick="login()">Login</button>
+
+  <button class="btn" onclick="login()">Unlock VIP</button>
 </div>
 
-<!-- VIP DASHBOARD -->
-<div class="vip" id="vipPanel">
-  <h2>👑 VIP SIGNALS DASHBOARD</h2>
-  <p>Welcome to Premium Signals 💸</p>
-
-  <h3>Today’s Signal:</h3>
-  <p>BUY EUR/USD @ 1.0820</p>
-  <p>TP: 1.0900 | SL: 1.0780</p>
+<!-- VIP PANEL -->
+<div id="vip">
+  <h2>💸 LIVE VIP SIGNAL</h2>
+  <p>📈 BUY GBP/USD</p>
+  <p>🎯 TP: +120 pips</p>
+  <p>🛑 SL: -40 pips</p>
 </div>
 
 <script>
-
-/* SHOW LOGIN */
-function showLogin(){
-  document.getElementById("loginBox").style.display="block";
-}
-
-/* LOGIN SYSTEM */
 function login(){
   let u=document.getElementById("user").value;
   let p=document.getElementById("pass").value;
 
-  if(u=="prince" && p=="1234"){
+  if(u=="vip" && p=="1234"){
+    document.getElementById("vip").style.display="block";
     localStorage.setItem("vip","true");
-    document.getElementById("vipPanel").style.display="block";
-    alert("Login Success 💸");
+    alert("Welcome VIP 💸");
   }else{
-    alert("Wrong Details ❌");
+    alert("Access Denied ❌");
   }
 }
 
-/* AUTO LOGIN */
 window.onload=function(){
   if(localStorage.getItem("vip")=="true"){
-    document.getElementById("vipPanel").style.display="block";
+    document.getElementById("vip").style.display="block";
   }
 }
-
 </script>
 
 </body>
